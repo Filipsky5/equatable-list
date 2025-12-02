@@ -1,0 +1,31 @@
+import SwiftUI
+
+struct IdentifiableRowView: View {
+    let item: IdentifiableOnlyItem
+    let onRender: () -> Void
+    
+    var body: some View {
+        let _ = Self._printChanges()
+        let _ = onRender()
+        
+        HStack {
+            Circle()
+                .fill(item.color)
+                .frame(width: 24, height: 24)
+            
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.title)
+                    .font(.body)
+                Text("Value: \(item.value)")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+            
+            Spacer()
+        }
+        .padding(.vertical, 4)
+    }
+    
+    // No Equatable conformance - this is intentional for the demo
+}
+

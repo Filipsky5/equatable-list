@@ -1,21 +1,18 @@
-//
-//  ContentView.swift
-//  ListReloader
-//
-//  Created by Filip Jabłoński on 02/12/2025.
-//
-
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            EquatableListView()
+                .tabItem {
+                    Label("Equatable", systemImage: "checkmark.circle.fill")
+                }
+            
+            IdentifiableListView()
+                .tabItem {
+                    Label("Identifiable", systemImage: "circle")
+                }
         }
-        .padding()
     }
 }
 
