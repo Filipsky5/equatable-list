@@ -21,13 +21,6 @@ struct EquatableItem: Identifiable, Equatable {
         // Extract color components for Equatable comparison
         self.colorComponents = ColorComponents.from(color)
     }
-    
-    static func == (lhs: EquatableItem, rhs: EquatableItem) -> Bool {
-        lhs.id == rhs.id &&
-        lhs.title == rhs.title &&
-        lhs.value == rhs.value &&
-        lhs.colorComponents == rhs.colorComponents
-    }
 }
 
 struct ColorComponents: Equatable {

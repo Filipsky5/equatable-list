@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct EquatableListView: View {
-    @State private var viewModel = EquatableListViewModel()
+    @StateObject private var viewModel = EquatableListViewModel()
     
     var body: some View {
         NavigationStack {
@@ -39,24 +39,35 @@ struct EquatableListView: View {
                 .background(Color.green.opacity(0.1))
                 
                 // Control Buttons
-                HStack(spacing: 16) {
-                    Button {
-                        viewModel.changeOneRandom()
-                    } label: {
-                        Label("Change 1", systemImage: "1.circle")
-                            .font(.subheadline)
+                VStack(spacing: 12) {
+                    HStack(spacing: 12) {
+                        Button {
+                            viewModel.changeThird()
+                        } label: {
+                            Label("Change 3rd", systemImage: "3.circle")
+                                .font(.subheadline)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.green)
+                        
+                        Button {
+                            viewModel.changeOneRandom()
+                        } label: {
+                            Label("Change 1", systemImage: "1.circle")
+                                .font(.subheadline)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.green)
+                        
+                        Button {
+                            viewModel.changeTwentyRandom()
+                        } label: {
+                            Label("Change 20", systemImage: "20.circle")
+                                .font(.subheadline)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.green)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.green)
-                    
-                    Button {
-                        viewModel.changeTwentyRandom()
-                    } label: {
-                        Label("Change 20", systemImage: "20.circle")
-                            .font(.subheadline)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.green)
                     
                     Button {
                         viewModel.generateItems()
@@ -68,14 +79,21 @@ struct EquatableListView: View {
                 }
                 .padding()
                 
-                // List
-                List(viewModel.items) { item in
-                    EquatableRowView(item: item) {
-                        viewModel.renderCounter.increment()
+                // LazyVStack
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        ForEach(viewModel.items) { item in
+                            EquatableRowView(item: item) {
+                                viewModel.renderCounter.increment()
+                                viewModel.refreshRenderCount()
+                            }
+                            .equatable()
+                            .padding(.horizontal)
+                            .padding(.vertical, 8)
+                            Divider()
+                        }
                     }
-                    .equatable()
                 }
-                .listStyle(.plain)
             }
             .navigationTitle("Equatable Demo")
             .navigationBarTitleDisplayMode(.inline)

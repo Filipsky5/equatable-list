@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct IdentifiableListView: View {
-    @State private var viewModel = IdentifiableListViewModel()
+    @StateObject private var viewModel = IdentifiableListViewModel()
     
     var body: some View {
         NavigationStack {
@@ -39,24 +39,35 @@ struct IdentifiableListView: View {
                 .background(Color.orange.opacity(0.1))
                 
                 // Control Buttons
-                HStack(spacing: 16) {
-                    Button {
-                        viewModel.changeOneRandom()
-                    } label: {
-                        Label("Change 1", systemImage: "1.circle")
-                            .font(.subheadline)
+                VStack(spacing: 12) {
+                    HStack(spacing: 12) {
+                        Button {
+                            viewModel.changeThird()
+                        } label: {
+                            Label("Change 3rd", systemImage: "3.circle")
+                                .font(.subheadline)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.orange)
+                        
+                        Button {
+                            viewModel.changeOneRandom()
+                        } label: {
+                            Label("Change 1", systemImage: "1.circle")
+                                .font(.subheadline)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.orange)
+                        
+                        Button {
+                            viewModel.changeTwentyRandom()
+                        } label: {
+                            Label("Change 20", systemImage: "20.circle")
+                                .font(.subheadline)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.orange)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.orange)
-                    
-                    Button {
-                        viewModel.changeTwentyRandom()
-                    } label: {
-                        Label("Change 20", systemImage: "20.circle")
-                            .font(.subheadline)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.orange)
                     
                     Button {
                         viewModel.generateItems()
@@ -72,6 +83,7 @@ struct IdentifiableListView: View {
                 List(viewModel.items) { item in
                     IdentifiableRowView(item: item) {
                         viewModel.renderCounter.increment()
+                        viewModel.refreshRenderCount()
                     }
                 }
                 .listStyle(.plain)
